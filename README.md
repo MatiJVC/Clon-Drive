@@ -21,6 +21,13 @@ curl http://localhost:3000/health
 
 `docker compose logs -f backend` muestra los logs de la API.
 
+En Docker Compose, el backend carga las variables comunes desde `backend/.env`.
+Compose reemplaza `DATABASE_URL`, `LOCALSTACK_ENDPOINT` y `SQS_QUEUE_URL` por
+direcciones internas de Docker. `WORKER_DELAY_MS` controla la pausa del worker
+para la demo; usa `WORKER_ENABLED=false` en `backend/.env` si quieres dejar los
+mensajes pendientes en SQS para inspeccionarlos. Después de cambiar estas
+variables, recrea el backend con `docker compose up -d --force-recreate backend`.
+
 ## Desarrollar el backend fuera de Docker
 
 ```bash
@@ -30,7 +37,9 @@ npm install
 npm run start:dev
 ```
 
-Crear en backend/ otro .env con las variables dadas por los contribuidores
+Al ejecutar el backend fuera de Docker, asegúrate de cargar las variables de
+`backend/.env` en el proceso; allí `localhost` es correcto para PostgreSQL y
+LocalStack.
 
 
 ## Base de datos

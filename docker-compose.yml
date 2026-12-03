@@ -8,6 +8,7 @@ services:
       - '127.0.0.1:4510-4559:4510-4559' # external services port range
     environment:
       - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?Falta LOCALSTACK_AUTH_TOKEN en el archivo .env}
+      - SERVICES=s3,sqs
       - DEBUG=${DEBUG:-0}
       - PERSISTENCE=${PERSISTENCE:-1}
     volumes:
@@ -59,19 +60,12 @@ services:
     build: ./backend
     ports:
       - '127.0.0.1:${BACKEND_PORT:-3000}:3000'
+    env_file:
+      - ./backend/.env
     environment:
-      - PORT=3000
       - DATABASE_URL=postgresql://drive:drive@postgres:5432/drive
       - LOCALSTACK_ENDPOINT=http://localstack:4566
-      - AWS_REGION=us-east-1
-      - AWS_ACCESS_KEY_ID=test
-      - AWS_SECRET_ACCESS_KEY=test
-      - S3_BUCKET_NAME=drive-clon-storage
       - SQS_QUEUE_URL=http://localstack:4566/000000000000/drive-upload-queue
-      - CORS_ORIGIN=http://localhost:5173,http://localhost:8080
-      - JWT_SECRET=${JWT_SECRET:-clon-drive-dev-secret}
-      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-500}
-      - WORKER_DELAY_MS=${WORKER_DELAY_MS:-0} # >0 para mostrar el estado PROCESSING en la demo
     depends_on:
       postgres:
         condition: service_healthy

@@ -94,7 +94,7 @@ async testSqsReceive() {
       try {
         parsedBody = JSON.parse(msg.Body || '');
       } catch {
-        parsedBody = msg.Body; // Si no es JSON válido (como "Hola SQS"), lo deja como texto
+        parsedBody = msg.Body; 
       }
 
       return {
